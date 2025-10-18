@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wry Co Athletes</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#fff;
+      --accent:#000;
+      --muted:#6b7280;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);
+      color:#0f172a;
+    }
+    header{margin-bottom:24px;}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px;}
+    /* Splash Screen */
+    #splashScreen{
+      position:fixed; inset:0; background:#fff;
+      display:flex; justify-content:center; align-items:center;
+      z-index:2000; transition:opacity 0.5s ease;
+    }
+    #splashScreen.hide{opacity:0; pointer-events:none;}
+    .splash-logo{width:120px; height:auto;}
+    /* Header Carousel */
+    .header-carousel{position: relative; width: 100%; height: 300px; overflow: hidden; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;}
+    .carousel-slide img{position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out;}
+    .carousel-slide img.active{opacity: 1;}
+    .carousel-overlay{position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; z-index: 10; transition:transform 0.4s ease;}
+    .carousel-overlay:hover{transform: translate(-50%, -50%) scale(1.05);}
+    .carousel-overlay .logo{width: 140px; height: auto; margin-bottom: 12px; transition: transform 0.4s ease;}
+    .carousel-overlay h1{margin: 0; font-size: 28px; font-weight:700; transition:transform 0.4s ease;}
+    .carousel-overlay .lead{font-size:16px; opacity:.9; margin-top:6px; transition:transform 0.4s ease;}
+    .carousel-overlay:hover .logo, .carousel-overlay:hover h1, .carousel-overlay:hover .lead{transform:scale(1.05);}
+    /* Hero */
+    .hero{display:flex;gap:18px;align-items:center;margin:24px 0;}
+    .hero h2{margin:0;font-size:22px;}
+    .hero p{margin:6px 0;color:var(--muted);}
+    /* Product Grid */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+    .card{background:var(--card); padding:12px; border-radius:var(--radius); box-shadow:0 2px 8px rgba(0,0,0,0.08); display:flex; flex-direction:column; transition:transform 0.2s,box-shadow 0.2s;}
+    .card:hover{transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.12);}
+    .img{height:200px; border-radius:var(--radius); overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:12px; cursor:pointer; background:#f9f9f9;}
+    .img img{width:100%; height:100%; object-fit:cover; transition:transform 0.3s ease;}
+    .img:hover img{transform:scale(1.03);}
+    .title{font-weight:500;font-size:30px;margin:0 0 4px 0;color:#111827;}
+    .price{font-weight:600;font-size:14px;color:var(--accent);margin-bottom:8px;}
+    .btn{background:none;border:1px solid var(--accent);color:var(--accent);padding:8px;border-radius:8px;font-weight:500;cursor:pointer;text-align:center;text-decoration:none;transition:all 0.1s ease;}
+    .btn:hover{background:var(--accent); color:#fff;}
+    /* Lightbox */
+    #lightboxBackdrop{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1000; flex-direction:column; padding:20px;}
+    #lightboxBackdrop img{max-width:90%; max-height:80%; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.5);}
+    #lightboxControls{margin-top:12px; display:flex; gap:12px;}
+    #lightboxControls button{padding:6px 12px; border:none; border-radius:8px; background:#fff; color:#000; cursor:pointer; font-weight:bold; transition:all 0.2s ease;}
+    #lightboxControls button:hover{background:#000; color:#fff;}
+    /* How to order box */
+    .order-box{background:#000; padding:16px; margin:24px 0; border-radius:12px; text-align:center; color:white; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px;}
+    .order-box img{width:28px;height:28px;}
+    footer{text-align:center; margin:24px 0; font-size:14px; color:var(--muted);}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}.carousel-overlay .logo{width:120px;}.carousel-overlay h1{font-size:24px;}.carousel-overlay .lead{font-size:14px;}}
+    @media(max-width:560px){.grid{grid-template-columns:1fr;}.container{padding:0 12px;}.img{height:240px;}.btn{padding:10px;}.carousel-overlay .logo{width:90px;}.carousel-overlay h1{font-size:20px;}.carousel-overlay .lead{font-size:12px;}.order-box{font-size:14px;padding:12px;}.order-box img{width:24px;height:24px;}}
+  </style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splashScreen">
+  <img src="https://i.imgur.com/3RXh3Gl.png" alt="Logo" class="splash-logo">
+</div>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <div class="header-carousel">
+      <div class="carousel-slide">
+        <img src="https://i.imgur.com/cMkPuc4.jpeg" alt="Slide 1" class="active">
+        <img src="https://i.imgur.com/vrKNONO.jpeg" alt="Slide 2">
+        <img src="https://i.imgur.com/aXQ2MWW.jpeg" alt="Slide 3">
+        <img src="https://i.imgur.com/7HEaKEd.jpeg" alt="Slide 4">
+        <img src="https://i.imgur.com/axmOKvo.jpeg" alt="Slide 5">
+        <img src="https://i.imgur.com/YfWW7J7.jpeg" alt="Slide 6">
+      </div>
+      <div class="carousel-overlay">
+        <img src="https://i.imgur.com/sqxy5Ni.png" alt="Logo" class="logo">
+        <h1>Wry Co Athletes</h1>
+        <p class="lead">Alum Ngalih, Alum Mulih</p>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left">
+        <h2>Latest Design: Wry Menyala Version Shirt</h2>
+        <p>Pre Order now with Dri-Fit shirts made for everyday comfort. Sizes 2XS — 6XL.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Products -->
+<main class="container">
+  <section>
+    <h3 style="margin:16px 0">Products</h3>
+    <div class="grid" id="productGrid"></div>
+  </section>
+</main>
+
+<!-- How to order -->
+<div class="container">
+  <div class="order-box">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    How to order: Click the <b>Order Now</b> button, complete the Google Form, and kindly screenshot your submission to send to our WhatsApp below.
+  </div>
+</div>
+
+<footer>
+  © Wry Co Athletes — Alum Ngalih, Alum Mulih. 
+  Contact: 
+  <a href="https://wa.me/6738906448" target="_blank" style="color:var(--accent); text-decoration:none;">
+    +673 890 6448
+  </a>
+</footer>
+
+<!-- Lightbox controls -->
+<div id="lightboxBackdrop">
+  <img id="lightboxImg" src="" alt="Full Product">
+  <div id="lightboxControls">
+    <button id="prevBtn">&lt; Prev</button>
+    <button id="nextBtn">Next &gt;</button>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('load', () => { setTimeout(()=>document.getElementById('splashScreen').classList.add('hide'),1500); });
+  const slides = document.querySelectorAll('.carousel-slide img');
+  let currentSlide = 0;
+  function showSlide(index){ slides.forEach((img,i)=> img.classList.toggle('active',i===index)); }
+  setInterval(()=>{ currentSlide=(currentSlide+1)%slides.length; showSlide(currentSlide); },4000);
+
+  const products=[
+    {id:1,title:'Menyala Edition',price:25.00,desc:'Dri-Fit Material with Full Sublimation',
+      imgs:["https://i.imgur.com/O1iYJ16.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSfQRIT4AP3l94P4mzCbQ3lrdeauApZ7QrQ1xeLhDVN9zcwqCw/viewform?usp=pp_url'},  
+    {id:2,title:'Wry Badminton V2',price:25.00,desc:'Dri-Fit Material with Full Sublimation',
+      imgs:["https://i.imgur.com/FNCN8YJ.jpeg","https://i.imgur.com/kKH3Wym.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSfQRIT4AP3l94P4mzCbQ3lrdeauApZ7QrQ1xeLhDVN9zcwqCw/viewform?usp=pp_url'},
+    {id:3,title:'Jan Jara Edition',price:25.00,desc:'Dri-Fit Material with Full Sublimation',
+      imgs:["https://i.imgur.com/brqOkhT.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSfQRIT4AP3l94P4mzCbQ3lrdeauApZ7QrQ1xeLhDVN9zcwqCw/viewform?usp=pp_url'},
+    {id:4,title:'Burunei Hito',price:20.00,desc:'Dri-Fit Material with Silk Screen Printing',
+      imgs:["https://i.imgur.com/wtZHzSo.jpeg","https://i.imgur.com/RFpaG5q.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSdaP-mGIa7BAOKacOcXNtIm_Av7fYOyzcARdBnrnIUo9a2v-g/viewform?usp=pp_url'},
+    {id:5,title:'Wry Co Badminton',price:23.00,desc:'Dri-Fit Material with Silk Screen Printing & Sublimation on Sleeve',
+      imgs:["https://i.imgur.com/MNvgoeg.jpeg","https://i.imgur.com/vWNUIwq.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSdWnfzlVITRSLcYFmJP81BOcZyG5VcdiIHJ3LwLrH0j4Cf54Q/viewform?usp=preview'},
+    {id:6,title:'Janji Ngalih',price:20.00,desc:'Dri-Fit Material with Silk Screen Printing',
+      imgs:["https://i.imgur.com/q8iKmRa.jpeg","https://i.imgur.com/lQzhOOb.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSeJDvtxNicw77_fSducYS8L8gnqG3jmTMHXxcOlH8vmzLtoEg/viewform?usp=pp_url'},
+    {id:7,title:'Tabuan Jersey',price:25.00,desc:'Dri-Fit Material with Full Sublimation',
+      imgs:["https://i.imgur.com/cBmMAk0.jpeg","https://i.imgur.com/xoj05tZ.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSevtimEUwZjaWNd4zFgTMWlLWXEN5S8kZG8xv2TfvE7yoUWDw/viewform?usp=pp_url'},
+    {id:8,title:'Stadium Edition',price:20.00,desc:'Dri-Fit Material with Silk Screen Printing',
+      imgs:["https://i.imgur.com/HAeJNMh.jpeg","https://i.imgur.com/nDQ4T7S.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSe9er2KASmWBe6zxLIknKNLf_eVnePDI73YghsndmSPaNDsSA/viewform?usp=pp_url'},
+    {id:9,title:'Bru Athletes',price:20.00,desc:'Dri-Fit Material with Silk Screen Printing',
+      imgs:["https://i.imgur.com/eHcG6xc.jpeg","https://i.imgur.com/0FdPWmj.jpeg"],link:'https://docs.google.com/forms/d/e/1FAIpQLSe2K4IV7Vex4SDhtCErIstzMDOpRrLwNv0vsUNTydjd0KkFUg/viewform?usp=pp_url'}
+  ];
+
+  let currentIndex=0,currentImages=[];
+  function formatPrice(v){ return '$'+v.toFixed(2); }
+  function renderProducts(){
+    const grid=document.getElementById('productGrid');
+    grid.innerHTML='';
+    products.forEach(p=>{
+      const div=document.createElement('div'); div.className='card';
+      div.innerHTML=`
+        <div class="img"><img src="${p.imgs[0]}" alt="${p.title}"></div>
+        <h4 class="title">${p.title}</h4>
+        <p style="margin:4px 0;color:var(--muted);font-size:14px;">${p.desc}</p>
+        <div class="price">${formatPrice(p.price)}</div>
+        <a href="${p.link}" target="_blank" class="btn">Order Now</a>
+      `;
+      grid.appendChild(div);
+      div.querySelector('.img').addEventListener('click',()=>{
+        currentImages=p.imgs; currentIndex=0;
+        document.getElementById('lightboxImg').src=currentImages[currentIndex];
+        document.getElementById('lightboxBackdrop').style.display='flex';
+      });
+    });
+  }
+
+  function closeLightbox(){ document.getElementById('lightboxBackdrop').style.display='none'; }
+  document.getElementById('prevBtn').addEventListener('click',(e)=>{ e.stopPropagation(); currentIndex=(currentIndex-1+currentImages.length)%currentImages.length; document.getElementById('lightboxImg').src=currentImages[currentIndex]; });
+  document.getElementById('nextBtn').addEventListener('click',(e)=>{ e.stopPropagation(); currentIndex=(currentIndex+1)%currentImages.length; document.getElementById('lightboxImg').src=currentImages[currentIndex]; });
+  document.getElementById('lightboxBackdrop').addEventListener('click',closeLightbox);
+  document.addEventListener('keydown',e=>{ if(document.getElementById('lightboxBackdrop').style.display==='flex' && e.key==='Escape') closeLightbox(); });
+
+  renderProducts();
+</script>
+</body>
+</html>
